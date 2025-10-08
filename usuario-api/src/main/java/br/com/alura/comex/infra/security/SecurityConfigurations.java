@@ -35,6 +35,7 @@ public class SecurityConfigurations {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(req -> {
                     req.requestMatchers(HttpMethod.POST, "/login").permitAll();
+                    req.requestMatchers(HttpMethod.POST, "/token/validate").permitAll();
                     req.requestMatchers(HttpMethod.GET, "/produtos").permitAll();
                     req.requestMatchers(HttpMethod.GET, "/categorias").permitAll();
                     req.requestMatchers(PathRequest.toH2Console()).permitAll();

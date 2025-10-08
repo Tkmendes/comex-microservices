@@ -31,6 +31,10 @@ public class ProdutoController {
 
     @GetMapping
     public List<Produto> listarProdutos() {
-        return produtoService.listarProdutos();
+        List<Produto> produtos = produtoService.listarProdutos();
+        if (produtos.isEmpty()) {
+            throw new RuntimeException("Nenhum produto cadastrado.");
+        }
+        return produtos;
     }
 }
