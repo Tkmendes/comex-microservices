@@ -6,15 +6,18 @@ import org.springframework.stereotype.Service;
 
 import br.com.alura.comex.dto.DadosCadastrarCategoria;
 import br.com.alura.comex.model.Categoria;
+import br.com.alura.comex.producer.CategoriaProducer;
 import br.com.alura.comex.repository.CategoriaRepository;
 
 @Service
 public class CategoriaService {
 
     private final CategoriaRepository categoriaRepository;
+    private final CategoriaProducer categoriaProducer;
 
-    public CategoriaService(CategoriaRepository categoriaRepository) {
+    public CategoriaService(CategoriaRepository categoriaRepository, CategoriaProducer categoriaProducer) {
         this.categoriaRepository = categoriaRepository;
+        this.categoriaProducer = categoriaProducer;
     }
 
     public void cadastrarCategoria(DadosCadastrarCategoria dados) {
@@ -35,7 +38,8 @@ public class CategoriaService {
                     Categoria categoria = new Categoria();
                     categoria.setNome(nomeCategoria);
                     categoria.setStatus(true);
-                    categoriaRepository.save(categoria);
+                    Categoria categoriaSalva = categoriaRepository.save(categoria);
+                    categoriaProducer.enviaMensagem(categoriaSalva);
                 });
     }
 
